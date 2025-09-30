@@ -1,0 +1,94 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  background-image: radial-gradient(#3f5efb, #aa46fb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  font-size: 100;
+  font-family: "Roboto", sans-serif;
+}
+
+.content {
+  background-color: white;
+  width: 60dvw;
+  height: 80dvh;
+  padding: 3rem;
+  box-shadow: 0rem 1.5rem 5rem -1rem rgb(0 0 0 /0.6);
+}
+
+h1 {
+  font-weight: 100;
+  margin: 2rem;
+  margin-top: 0;
+  font-size: 4rem;
+  text-align: center;
+}
+
+.cards-game {
+  perspective: 80rem;
+  display: grid;
+  height: calc(100% - 7rem);
+  width: 100%;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+  box-shadow: 0 0.5rem 1.3rem -0.5rem black;
+  border-radius: 6px;
+}
+
+.card:hover {
+  border: 0.3rem double black;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card:focus {
+  border: 0.2rem solid black;
+  border-radius: 6px;
+  /* cursor: pointer; */
+}
+
+.card_face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card_face_front {
+  transform: rotateY(180deg);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  overflow: hidden;
+  border: 2px solid red;
+  border-radius: 6px;
+}
+
+.card:has(.card_image.selecionado) {
+  border: 4px solid rgb(134, 189, 117);
+  transform: rotateY(180deg);
+  border-radius: 10px;
+}
